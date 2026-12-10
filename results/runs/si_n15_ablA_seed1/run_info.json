@@ -1,0 +1,13 @@
+{
+  "command": "/home/renku/work/dqn-atari-2013/dqn/train.py --config configs/space_invaders_nature2015.yaml --seed 1 --run-name si_n15_ablA_seed1 --set target_update_interval=0 loss=mse optimizer=rmsprop_torch rmsprop_alpha=0.99 rmsprop_eps=1.0e-6 loss_reduction=mean gamma=0.95 update_frequency=1 learning_rate=0.0002",
+  "started": "20261125-094231",
+  "git_commit": "4bbeb2e",
+  "device": "cuda",
+  "gpu": "NVIDIA A100 80GB PCIe MIG 2g.20gb",
+  "python": "3.11.18",
+  "torch": "2.15.0+cu132",
+  "gymnasium": "1.4.0",
+  "ale_py": "0.12.1",
+  "numpy": "2.4.6",
+  "host": "j-lukebenjam-7edf10860b78-f9tsf"
+}

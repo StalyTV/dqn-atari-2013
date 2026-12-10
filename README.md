@@ -9,11 +9,43 @@ DQN that most repositories implement. The difference matters: the 2013 agent has
 
 ## Claims we test
 
-1. **Scores.** The same architecture and hyperparameters learn Breakout and Space
-   Invaders from pixels, beating the 2013 baselines; on Breakout DQN exceeds the
-   human expert (paper Table 1: DQN 168 vs human 31; Space Invaders DQN 581 vs human 3690).
-2. **Stability.** The average max Q on a fixed set of held-out states rises smoothly
-   during training while episode reward is noisy, and training did not diverge (paper Fig. 2, Sec. 5.1).
+1. **Breakout score** (paper Table 1): DQN 168, above random (1.2) and the human expert (31).
+2. **Space Invaders score** (paper Table 1): DQN 581, above random (179), with the same
+   architecture and hyperparameters as Breakout.
+3. **Experience replay matters.** The paper argues for it but does not test it; we compare
+   the full 1M replay memory with a 36-transition buffer.
+
+Also checked: the smoothly rising held-out Q curve (paper Fig. 2). Beyond the paper: an
+ablation from the 2015 Nature agent to find why Space Invaders fails (see NATURE2015.md).
+
+## Results
+
+All numbers come from `results/summary_runs.csv`. "Final" is the mean of the last 10
+evaluations, "best" the best single evaluation (epsilon 0.05, 10k steps each).
+
+| Claim | Paper | Ours | Verdict |
+|---|---|---|---|
+| Breakout score | 168 | final 88.4 ± 11.9 (3 seeds, 2.5M steps); 117.7 in a longer run (8.15M steps) | partially supported: far above baselines and human, below 168 |
+| Space Invaders score | 581 | random level with deep_q_rl's RMSProp (final ~190); with DeepMind's RMSProp final 288.1 ± 12.7, best 484.7 ± 7.2 (3 seeds, 5M steps) | partially supported |
+| Experience replay | argued, not tested | Breakout 88.4 -> 3.7 ± 0.3 (3 seeds); Space Invaders 288.1 -> 223.7 ± 51.8 (2 seeds) without replay | supported |
+| Smooth Q curve | rises 0 -> ~3.5 | flat at ~0.4 in the 2013 setup; rises only with the 2015 update rule | not supported |
+
+Everything needed to check these numbers is in the repo:
+
+```
+results/
+  runs/<run>/          eval.csv, train_episodes.csv, config.yaml, run_info.json of every reported run
+  summary_runs.csv     one row per run (final, best, training average, Q, hours, git commit)
+  figures/             report figures
+```
+
+```bash
+python scripts/summarize_runs.py        # rebuilds results/summary_runs.csv from results/runs/
+python scripts/make_report_figures.py   # rebuilds results/figures/
+python scripts/baselines.py             # random and "always fire" baselines under our eval protocol
+```
+
+Model checkpoints (`model_latest.pt`) are not in the repo; they are on the group's SWITCHdrive (`dqn-results/runs/`).
 
 ## Repository layout
 
@@ -39,6 +71,10 @@ scripts/
   run_experiments.sh   runs the reproduction block (both games, several seeds)
   plot_results.py      paper-style figures + results table vs Table 1
   check_pilot.py       PASS/FAIL check for pilot runs
+  summarize_runs.py    results/summary_runs.csv from results/runs/
+  make_report_figures.py  report figures in results/figures/
+  baselines.py         random and "always fire" baselines
+results/               logs of all reported runs, summary table, figures (see Results)
 tests/test_basics.py   checks for config, network, preprocessing, replay boundaries
 DEVIATIONS.md          every difference from the paper. Keep it up to date.
 TEST.md                what the tests and pilots run and check, and their results
@@ -123,7 +159,7 @@ python scripts/plot_results.py --runs runs --out figures
 | `eval.csv` | every epoch (50k updates): eval mean/max return (epsilon 0.05), held-out avg max Q, loss |
 | `model_latest.pt` | weights after the latest evaluation |
 
-`runs/` and `logs/` are git-ignored: commit only final figures and tables.
+`runs/` and `logs/` are git-ignored. Final logs, figures and tables go in `results/` (see Results).
 
 ### Keeping results: `RESULTS_DIR`
 

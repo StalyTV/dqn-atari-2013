@@ -8,7 +8,7 @@ than the next and each catching a different kind of bug.
 |---|---|---|---|---|
 | 0. Unit tests | `python -m pytest -q` | anywhere | ~5 s | individual pieces (config, network, preprocessing, replay buffer, Catch) |
 | 1. Catch pilot | `bash scripts/run_experiments.sh pilot_catch` | CPU is enough | ~15 min per seed | the whole learning pipeline, against a known optimum |
-| 2. Pong pilot | `bash scripts/run_experiments.sh pilot_pong` | GPU | not measured yet (see below) | the Atari side (ALE, preprocessing, frame skip) on the paper's easiest game |
+| 2. Pong pilot | `bash scripts/run_experiments.sh pilot_pong` | GPU | ~1 h (A100 MIG slice) | the Atari side (ALE, preprocessing, frame skip) on the paper's easiest game |
 
 Do them in order. If one fails, do not move on to the next: fix it first.
 
@@ -89,7 +89,8 @@ Result: **PASS**: final 4.80 (optimum 5, random -3.57), max |Q| 0.87, 14 min at 
 Negative control, to show the checker can fail: same config with
 `--set learning_rate=0.0 total_frames=15000` -> **FAIL** (final -3.90, Q flat at 0.075).
 
-Still to do: run seeds 1-3 on Renku and record the result here.
+Only seed 1 was run (the result above); seeds 2-3 were dropped because the pilot had
+already done its job and the GPU budget went to the main runs.
 
 ### Optional diagnostics, if Catch fails or is unstable
 
@@ -121,12 +122,14 @@ and the minimal action set.
   buffer of **500k frames** (about 3.5 GB RAM) instead of 1M.
 - Pass: LEARNS = final return >= about -10 (25% of the way from random to 21),
   plus STABLE Q and Q RISES. NEAR OPT is not required at this length.
-- **Runtime not measured yet.** Run the smoke test on the Renku GPU first
-  (`python -m dqn.train --config configs/smoke_test.yaml --seed 1`), read the
-  steps/s, and estimate: 1M steps / (steps/s).
+- Runtime: 56 min for 1M agent steps on the Renku A100 MIG slice (~300 steps/s).
 - The -10 threshold is our guess for a shortened run, not a number from a paper.
   A run that is still near -20 after 1M steps is a warning sign, not proof of a bug:
   then try the target-network diagnostic above on Pong.
+
+Seed 1, unchanged config (`pilot_pong_seed1`, 10 Nov 2026):
+
+Result: **PASS**: final 13.8 (mean of the last 3 epochs; random -20.4, paper DQN 20), max |Q| 0.31, Q rises -0.02 -> 0.12, 56 min. The report quotes 14.6, the mean of the last 10 epochs.
 
 ---
 

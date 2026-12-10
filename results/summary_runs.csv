@@ -7,6 +7,7 @@ breakout_seed1,Breakout,50,2.5,96.9,145.5,355.0,71.8,0.41,3.4,b01c3c0
 breakout_seed2,Breakout,49,2.45,93.5,134.3,331.0,67.1,0.43,2.4,fb030c7
 breakout_seed3,Breakout,50,2.5,74.8,99.3,287.0,62.9,0.45,2.5,741f7d0
 breakout_steps_seed1,Breakout,163,8.15,117.7,185.8,353.0,67.1,0.45,7.9,f59940d
+pilot_catch_dqn2013_seed1_20261110-115253,Catch,12,0.06,3.5,4.6,5.0,4.2,0.72,0.1,b01c3c0
 pilot_pong_seed1,Pong,20,1.0,14.6,18.4,21.0,12.5,0.12,0.9,b01c3c0
 si_2013_dmrmsprop_noreplay_seed1,SpaceInvaders,100,5.0,260.3,347.8,800.0,167.6,0.15,5.4,80c285d
 si_2013_dmrmsprop_noreplay_seed2,SpaceInvaders,100,5.0,187.0,370.0,840.0,162.0,0.17,5.3,80c285d

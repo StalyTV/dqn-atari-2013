@@ -1,5 +1,5 @@
-runs/
-figures/
+/runs/
+/figures/
 *.pt
 __pycache__/
 *.pyc

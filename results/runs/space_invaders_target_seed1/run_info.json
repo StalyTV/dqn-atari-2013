@@ -1,0 +1,13 @@
+{
+  "command": "/home/renku/work/dqn-atari-2013/dqn/train.py --config configs/space_invaders.yaml --seed 1 --run-name space_invaders_target_seed1 --set crop_offset=4 target_update_interval=10000 loss=huber",
+  "started": "20261118-160655",
+  "git_commit": "741f7d0",
+  "device": "cuda",
+  "gpu": "NVIDIA A100 80GB PCIe MIG 2g.20gb",
+  "python": "3.11.18",
+  "torch": "2.15.0+cu132",
+  "gymnasium": "1.4.0",
+  "ale_py": "0.12.1",
+  "numpy": "2.4.6",
+  "host": "j-lukebenjam-8cc1539c8505-jvs7k"
+}

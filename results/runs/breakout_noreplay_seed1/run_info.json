@@ -1,0 +1,13 @@
+{
+  "command": "/home/renku/work/dqn-atari-2013/dqn/train.py --config configs/breakout.yaml --seed 1 --run-name breakout_noreplay_seed1 --set replay_capacity=36 learning_starts=36",
+  "started": "20261202-090040",
+  "git_commit": "80c285d",
+  "device": "cuda",
+  "gpu": "NVIDIA A100 80GB PCIe MIG 2g.20gb",
+  "python": "3.11.18",
+  "torch": "2.15.0+cu132",
+  "gymnasium": "1.4.0",
+  "ale_py": "0.12.1",
+  "numpy": "2.4.6",
+  "host": "j-lukebenjam-8959def48049-k8fvk"
+}

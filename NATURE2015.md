@@ -82,7 +82,7 @@ order (most likely culprits for the 2013 failure first):
 |---|---|---|
 | `si_n15_no_target` | `target_update_interval=0` | target network |
 | `si_n15_no_clip` | `loss=mse` | error clipping |
-| `si_n15_torch_rmsprop` | `optimizer=rmsprop_torch rmsprop_alpha=0.99 rmsprop_eps=1e-6 loss_reduction=mean` | DeepMind RMSProp (and sum) |
+| `si_n15_torch_rmsprop` | `optimizer=rmsprop_torch rmsprop_alpha=0.99 rmsprop_eps=1.0e-6 loss_reduction=mean` | DeepMind RMSProp (and sum) |
 | `si_n15_update1` | `update_frequency=1` | update every 4 steps |
 | `si_n15_no_lifeloss` | `life_loss_terminal=false` | life loss as terminal |
 | `si_n15_small_net` | `network=nips2013` | 2015 network |
@@ -98,6 +98,10 @@ the TA suggested; it ends at our 2013 configuration. Pick one and write it into
 
 ## Results
 
-| Run | Last 10 epochs | Best epoch | Notes |
-|---|---|---|---|
-| (fill in) | | | |
+| Run | Steps | Final (last 10 epochs) | Best epoch | Train (last 100 games) | Held-out Q | Notes |
+|---|---|---|---|---|---|---|
+| `si_nature2015_seed1` (full 2015) | 10M | 800.0 | 1508.0 | 890.9 | 8.82 | Learns; Q rises smoothly. 2015 ED Table 3: 1088.9 (best, longer eval) |
+| `si_n15_ablA_seed1` (2013 update rule) | 7.1M (deadline) | 286.7 | 558.2 | 301.4 | 2.62 | Loss spike in epoch 2; learns then forgets; Q flat |
+| `si_n15_ablB_seed1` (2013 data/input) | 10M | 527.3 | 621.9 | 516.1 | 5.83 | Steady learning, close to 2013's 581 |
+| `si_2013_dmrmsprop_seed1-3` (2013 + DM RMSProp only) | 5M | 288.1 ± 12.7 | 484.7 ± 7.2 | 332.9 | 0.97 | Single change fixes the 2013 failure; 3 seeds |
+| `space_invaders_steps_seed1` (2013, deep_q_rl RMSProp) | 8.15M (deadline) | 191.3 | 392.5 | 201.8 | 0.74 | Reference: no learning |

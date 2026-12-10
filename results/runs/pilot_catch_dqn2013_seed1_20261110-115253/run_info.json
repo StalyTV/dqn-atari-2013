@@ -1,0 +1,13 @@
+{
+  "command": "/home/renku/work/dqn-atari-2013/dqn/train.py --config configs/pilot_catch.yaml --seed 1 --device cpu",
+  "started": "20261110-115253",
+  "git_commit": "b01c3c0",
+  "device": "cpu",
+  "gpu": null,
+  "python": "3.11.17",
+  "torch": "2.14.1+cu130",
+  "gymnasium": "1.4.0",
+  "ale_py": "0.12.1",
+  "numpy": "2.4.6",
+  "host": "lukebenjamin-a5348a5afda3-0"
+}

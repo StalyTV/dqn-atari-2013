@@ -1,8 +1,8 @@
-"""Report figures from the logged runs. Usage: RUNS_DIR=<dqn-results>/runs python scripts/make_report_figures.py"""
+"""Report figures from the logged runs. Usage: python scripts/make_report_figures.py  (reads results/runs/, writes results/figures/)"""
 import pandas as pd, numpy as np, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
 import os, sys
-R = os.environ.get("RUNS_DIR", "runs"); OUT = os.environ.get("OUT_DIR", "results/figures")
+R = os.environ.get("RUNS_DIR", "results/runs"); OUT = os.environ.get("OUT_DIR", "results/figures")
 plt.rcParams.update({"font.size": 8, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.grid": True, "grid.color": "#e5e5e5", "grid.linewidth": 0.5, "legend.frameon": False,
                      "lines.linewidth": 1.4, "axes.labelsize": 8, "legend.fontsize": 7})

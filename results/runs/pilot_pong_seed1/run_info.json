@@ -1,0 +1,13 @@
+{
+  "command": "/home/renku/work/dqn-atari-2013/dqn/train.py --config configs/pilot_pong.yaml --seed 1 --run-name pilot_pong_seed1",
+  "started": "20261110-132741",
+  "git_commit": "b01c3c0",
+  "device": "cuda",
+  "gpu": "NVIDIA A100 80GB PCIe MIG 2g.20gb",
+  "python": "3.11.17",
+  "torch": "2.14.1+cu130",
+  "gymnasium": "1.4.0",
+  "ale_py": "0.12.1",
+  "numpy": "2.4.6",
+  "host": "lukebenjamin-a5348a5afda3-0"
+}
