@@ -47,6 +47,27 @@ python scripts/baselines.py             # random and "always fire" baselines und
 
 Model checkpoints (`model_latest.pt`) are not in the repo; they are on the group's SWITCHdrive (`dqn-results/runs/`).
 
+## Watching a trained agent
+
+`scripts/play.py` shows a trained network playing, for demos. It does not
+produce any of the reported numbers. It loads a run directory with
+`config.yaml` and `model_latest.pt` (copy them from SWITCHdrive into
+`runs/<name>/`) and plays with the same wrapper, preprocessing and
+evaluation epsilon (0.05) as training. The window shows the game at normal
+speed, the agent's 84x84 input and the Q-value of each action.
+
+```bash
+pip install pygame                                   # only needed for the window
+python scripts/play.py runs/breakout_steps_seed1     # longer Breakout run (final 117.7)
+python scripts/play.py runs/si_nature2015_seed1      # full 2015 agent on Space Invaders
+python scripts/play.py runs/si_2013_dmrmsprop_seed2  # 2013 agent with DeepMind RMSProp
+# without a window, e.g. on RenkuLab: write a video instead
+python scripts/play.py runs/breakout_steps_seed1 --no-window --video breakout.mp4 --episodes 3
+```
+
+Keys: SPACE pause, UP/DOWN speed, A agent's view on/off, R restart, ESC quit.
+`model_latest.pt` holds the weights after the last evaluation, not the best one.
+
 ## Repository layout
 
 ```
@@ -74,6 +95,7 @@ scripts/
   summarize_runs.py    results/summary_runs.csv from results/runs/
   make_report_figures.py  report figures in results/figures/
   baselines.py         random and "always fire" baselines
+  play.py              watch a trained agent play (demo only, see above)
 results/               logs of all reported runs, summary table, figures (see Results)
 tests/test_basics.py   checks for config, network, preprocessing, replay boundaries
 DEVIATIONS.md          every difference from the paper. Keep it up to date.

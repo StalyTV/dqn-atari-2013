@@ -89,6 +89,7 @@ reimplementation with an explicit NIPS 2013 configuration
 | 2026-12-07 | Luke | Planned and run: `si_2013_dmrmsprop_noreplay_seed1`, `seed2` = `si_2013_dmrmsprop` config with replay 36 / learning_starts 36, 5M steps. Results: final 260.3 / 187.0 (223.7 ± 51.8); training avg over the last 100 games ~165 vs ~333 with replay | Replay test on the second game. Without replay the agent stays at the "always fire" level (~254). 2 seeds only (compute budget) |
 | 2026-12-08 | Luke | Re-measured scripted baselines with our wrapper and eval protocol (`baselines.py`, 5 seeds, 10k steps). Breakout random 1.2 ± 0.1 (paper 1.2); Space Invaders random 164 ± 35 (paper 179), always fire 254 ± 49 | Replaces the earlier rough "always fire ~285", which used other settings |
 | 2026-12-08 | Luke | Report and poster: all numbers recomputed from the eval/train CSVs (`results/summary_runs.csv` from `scripts/summarize_runs.py`; report figures in `results/figures/` from `scripts/make_report_figures.py`; baselines from `scripts/baselines.py`). Raw logs of every reported run copied to `results/runs/` | No effect on training |
+| 2026-12-17 | Jarno | Added `scripts/play.py` to watch trained agents play (live window or video), used for the poster-session demo | Demo only; no effect on training, evaluation or any reported number |
 
 
 Rows from 2026-11-18 onwards were back-filled on 2026-12-10 from the run logs; each run's plan and config was fixed before it ran.
